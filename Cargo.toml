@@ -1,0 +1,20 @@
+[package]
+name = "kolor"
+version = "0.1.0"
+edition = "2024"
+authors = ["Kono"]
+description = "blank Kargo description."
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/Kono-o/kolor"
+keywords = ["color", "color-conversion", "color-manipulation"]
+categories = ["graphics"]
+homepage = "https://github.com/Kono-o/kolor"
+documentation = "https://docs.rs/kolor"
+[dependencies]
+palette = "0.7.6"
+
+[profile.release]
+strip = true
+opt-level = "z"
+lto = true
