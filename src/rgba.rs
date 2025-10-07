@@ -8,6 +8,45 @@ pub struct RGBA(f32, f32, f32, f32);
 #[derive(Copy, Clone)]
 pub struct RGB(f32, f32, f32);
 
+impl RGB {
+   pub const WHITE: Self = RGB(1.0, 1.0, 1.0);
+   pub const BLACK: Self = RGB(0.0, 0.0, 0.0);
+   pub const RED: Self = RGB(1.0, 0.0, 0.0);
+   pub const GREEN: Self = RGB(0.0, 1.0, 0.0);
+   pub const BLUE: Self = RGB(0.0, 0.0, 1.0);
+   pub const YELLOW: Self = RGB(1.0, 1.0, 0.0);
+   pub const CYAN: Self = RGB(0.0, 1.0, 1.0);
+   pub const MAGENTA: Self = RGB(1.0, 0.0, 1.0);
+   pub const ORANGE: Self = RGB(1.0, 0.5, 0.0);
+   pub const PURPLE: Self = RGB(0.5, 0.0, 0.5);
+   pub const GRAY: Self = RGB(0.5, 0.5, 0.5);
+   pub const LIGHT_GRAY: Self = RGB(0.8, 0.8, 0.8);
+   pub const DARK_GRAY: Self = RGB(0.25, 0.25, 0.25);
+   pub const BROWN: Self = RGB(0.6, 0.3, 0.0);
+   pub const PINK: Self = RGB(1.0, 0.75, 0.8);
+   pub const TEAL: Self = RGB(0.0, 0.5, 0.5);
+   pub const CRIMSON: Self = RGB(0.86, 0.08, 0.24);
+   pub const OBSIDIAN: Self = RGB(0.13, 0.14, 0.18);
+   pub const LEMON: Self = RGB(1.0, 0.97, 0.44);
+   pub const EMERALD: Self = RGB(0.31, 0.78, 0.47);
+   pub const AMBER: Self = RGB(1.0, 0.75, 0.0);
+   pub const INDIGO: Self = RGB(0.29, 0.0, 0.51);
+   pub const TURQUOISE: Self = RGB(0.25, 0.88, 0.82);
+   pub const CERULEAN: Self = RGB(0.0, 0.48, 0.65);
+   pub const VERMILION: Self = RGB(0.89, 0.26, 0.2);
+   pub const JADE: Self = RGB(0.0, 0.66, 0.42);
+   pub const RASPBERRY: Self = RGB(0.89, 0.06, 0.37);
+   pub const SAPPHIRE: Self = RGB(0.06, 0.32, 0.73);
+   pub const ONYX: Self = RGB(0.06, 0.05, 0.07);
+   pub const TOPAZ: Self = RGB(1.0, 0.78, 0.35);
+   pub const FUCHSIA: Self = RGB(1.0, 0.0, 1.0);
+   pub const MINT: Self = RGB(0.6, 1.0, 0.78);
+   pub const PLUM: Self = RGB(0.56, 0.27, 0.52);
+   pub const PEACH: Self = RGB(1.0, 0.85, 0.72);
+   pub const CHARCOAL: Self = RGB(0.21, 0.27, 0.31);
+   pub const OLIVE: Self = RGB(0.33, 0.42, 0.18);
+}
+
 impl COLOR for RGBA {}
 impl COLOR for RGB {}
 
