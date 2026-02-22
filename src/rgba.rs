@@ -158,14 +158,6 @@ fn ease_smooth_step(t: f32) -> f32 {
 
 impl Gradient<RGB> {
    pub fn sample(&self, t: f32) -> RGB {
-      self.sample_internal(t)
-   }
-
-   pub fn sample_eased(&self, t: f32) -> RGB {
-      self.sample_internal(ease_smooth_step(t))
-   }
-
-   fn sample_internal(&self, t: f32) -> RGB {
       let n = self.colors.len();
       if n == 0 {
          return RGB(0.0, 0.0, 0.0);
@@ -173,19 +165,17 @@ impl Gradient<RGB> {
       if n == 1 {
          return self.colors[0];
       }
+      let t = t.abs() % 2.0;
+      let reverse = t > 1.0;
+      let t = if reverse { 2.0 - t } else { t };
 
-      let t = t.clamp(0.0, 1.0);
       let scaled = t * (n - 1) as f32;
       let i = scaled.floor() as usize;
+      let i = i.min(n - 2);
       let frac = scaled - i as f32;
-
-      if i >= n - 1 {
-         return self.colors[n - 1];
-      }
 
       let c1 = self.colors[i];
       let c2 = self.colors[i + 1];
-
       let c1_lab = Oklab::from_color_unclamped(LinSrgb::new(c1.0, c1.1, c1.2));
       let c2_lab = Oklab::from_color_unclamped(LinSrgb::new(c2.0, c2.1, c2.2));
       let mixed = c1_lab.mix(c2_lab, frac);
@@ -196,14 +186,6 @@ impl Gradient<RGB> {
 
 impl Gradient<RGBA> {
    pub fn sample(&self, t: f32) -> RGBA {
-      self.sample_internal(t)
-   }
-
-   pub fn sample_eased(&self, t: f32) -> RGBA {
-      self.sample_internal(ease_smooth_step(t))
-   }
-
-   fn sample_internal(&self, t: f32) -> RGBA {
       let n = self.colors.len();
       if n == 0 {
          return RGBA(0.0, 0.0, 0.0, 1.0);
@@ -212,14 +194,14 @@ impl Gradient<RGBA> {
          return self.colors[0];
       }
 
-      let t = t.clamp(0.0, 1.0);
+      let t = t.abs() % 2.0;
+      let reverse = t > 1.0;
+      let t = if reverse { 2.0 - t } else { t };
+
       let scaled = t * (n - 1) as f32;
       let i = scaled.floor() as usize;
+      let i = i.min(n - 2);
       let frac = scaled - i as f32;
-
-      if i >= n - 1 {
-         return self.colors[n - 1];
-      }
 
       let c1 = self.colors[i];
       let c2 = self.colors[i + 1];
@@ -228,13 +210,14 @@ impl Gradient<RGBA> {
       let c2_lab = Oklab::from_color_unclamped(LinSrgb::new(c2.0, c2.1, c2.2));
       let mixed = c1_lab.mix(c2_lab, frac);
       let lin = LinSrgb::from_color_unclamped(mixed);
+
       RGBA(lin.red, lin.green, lin.blue, c1.3 + (c2.3 - c1.3) * frac)
    }
 }
 
 impl RGB {
    pub fn dimmed(&self, dim: f32) -> Self {
-      let dim = dim.clamp(0.0, 1.0);
+      let dim = 1.0 - dim.clamp(0.0, 1.0);
       let lab = Oklab::from_color_unclamped(LinSrgb::new(self.0, self.1, self.2));
       let target_l = 0.2;
       let l_dimmed = lab.l + (target_l - lab.l) * (1.0 - dim);
@@ -247,6 +230,10 @@ impl RGB {
 
       let lin = LinSrgb::from_color_unclamped(dimmed_lab);
       RGB(lin.red, lin.green, lin.blue)
+   }
+
+   pub fn luma(&self) -> f32 {
+      Oklab::from_color_unclamped(LinSrgb::new(self.0, self.1, self.2)).l
    }
 
    pub fn is_black(&self) -> bool {
@@ -314,6 +301,10 @@ impl RGBA {
       let rgb = self.to_rgb();
       let inv = rgb.inverted();
       inv.to_rgba(self.3)
+   }
+
+   pub fn luma(&self) -> f32 {
+      self.to_rgb().luma()
    }
 
    pub fn is_black(&self) -> bool {
