@@ -1,20 +1,32 @@
 [package]
 name = "kolor"
-version = "0.1.0"
-edition = "2024"
-authors = ["Kono"]
-description = "blank Kargo description."
-license = "MIT"
-readme = "README.md"
-repository = "https://github.com/Kono-o/kolor"
-keywords = ["color", "color-conversion", "color-manipulation"]
+description = "Zero-dependency color utilities: RGB/RGBA/HSV/HSL/Oklab, conversions, perceptual tweaks, gradients and a named palette."
+keywords = ["color", "color-conversion", "oklab", "gradient"]
 categories = ["graphics"]
+readme = "README.md"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.88"
+authors = ["Kono"]
+license = "MIT"
+repository = "https://github.com/Kono-o/kolor"
 homepage = "https://github.com/Kono-o/kolor"
-documentation = "https://docs.rs/kolor"
-[dependencies]
-palette = "0.7.6"
 
-[profile.release]
-strip = true
-opt-level = "z"
-lto = true
+[features]
+default = []
+## Serialize colors as hex strings and deserialize them from hex strings.
+serde = ["dep:serde"]
+
+[dependencies]
+serde = { version = "1.0.230", optional = true }
+
+[dev-dependencies]
+serde = { version = "1.0.230", features = ["derive"] }
+toml = "1.2.3"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
